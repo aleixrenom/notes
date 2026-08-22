@@ -19,13 +19,16 @@ func main() {
 	for choice != "4" {
 		switch choice {
 		case "1":
-			ShowNotes()
+			fmt.Println("Show notes")
+			// ShowNotes()
 			choice = GetInput()
 		case "2":
-			AddNote()
+			fmt.Println("Add notes")
+			// AddNote()
 			choice = GetInput()
 		case "3":
-			DeleteNote()
+			fmt.Println("Delete notes")
+			// DeleteNote()
 			choice = GetInput()
 		default:
 			fmt.Println("There has been a problem with the input, try again.")

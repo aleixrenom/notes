@@ -1,5 +1,7 @@
 package main
 
-func OpenCollection(name string) *osfile {
+// import "os"
+
+func OpenCollection(name string) /**os.File*/ {
 	
 }
