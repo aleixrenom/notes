@@ -1,18 +1,23 @@
 package main
 
 import (
+	"bufio"
+	"fmt"
 	"os"
+	"strings"
 )
-
 func AddNote(file *os.File) {
-	// Ask user to enter text
+	scanner := bufio.NewScanner(os.Stdin) 
+	fmt.Println ("Enter the note text:")  //asking for input from user
 
-
-	// Write the text that the user entered into the file
-	// separated by a new line
-	_, err = file.WriteString("\n" + "new note goes here")
-	if err != nil {
-		fmt.Println("Error adding new note:", err)
-		return
+	if !scanner.Scan() { // In Go, if !scanner.Scan() checks if the bufio.Scanner failed to advance. It runs the block when there are no more to read or when a scan error happen* 
+		return // exits the function if nothing/invalid input is added
+	} 
+	text := strings.TrimSpace(scanner.Text())
+	_, err := file.WriteString("\n" + text) // Write the text that the user entered into the file separated by a new line
+	if err != nil {  //checks if there is an issue after adding the note
+		fmt.Println("Error adding new note:", err) //prints error message
+		return //basically stops the function
 	}
+
 }
