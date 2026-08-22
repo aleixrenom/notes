@@ -7,9 +7,9 @@ import (
 	"strings"
 )
 
-scanner := bufio.NewScanner(os.Stdin)
-func getInput() string {
-for {
+scanner := bufio.NewScanner(os.Stdin) // create the scannner outside the function.
+func getInput() string { //declarring the function named getInput and takes no parameters and return string when done 
+for { //starting the loop but here we don't put condition
 	fmt.Println ("1. Show notes.")
 	fmt.Println ("2. Add a note.")
 	fmt.Println ("3. Delete a note.")
