@@ -14,17 +14,25 @@ func main() {
 		return
 	}
 
+	file, err := os.OpenFile("notes/" + args[1], os.O_RDWR | os.O_APPEND | os.O_CREATE, 0644)
+	if err != nil {
+		fmt.Println("Error opening the file:", err)
+		return
+	}
+	defer file.Close() // close the file when the program stops
+
+	notes := GetNotes(file)
 	choice := GetInput()
 
 	for choice != "4" {
 		switch choice {
 		case "1":
-			fmt.Println("Show notes")
-			// ShowNotes()
+			fmt.Println("")
+			ShowNotes(notes)
 			choice = GetInput()
 		case "2":
 			fmt.Println("Add notes")
-			// AddNote()
+			// AddNote(file)
 			choice = GetInput()
 		case "3":
 			fmt.Println("Delete notes")
