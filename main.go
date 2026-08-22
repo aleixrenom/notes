@@ -13,4 +13,23 @@ func main() {
 		fmt.Println("Usage: go run . [collection] (change this after executable is built) ")
 		return
 	}
+
+	choice := GetInput()
+
+	for choice != "4" {
+		switch choice {
+		case "1":
+			ShowNotes()
+			choice = GetInput()
+		case "2":
+			AddNote()
+			choice = GetInput()
+		case "3":
+			DeleteNote()
+			choice = GetInput()
+		default:
+			fmt.Println("There has been a problem with the input, try again.")
+			choice = GetInput()
+		}
+	}
 }
