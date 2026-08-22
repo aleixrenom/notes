@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"strings"
 )
 func AddNote(file *os.File) {
 	scanner := bufio.NewScanner(os.Stdin) 
@@ -14,7 +15,7 @@ func AddNote(file *os.File) {
 	} 
 	text := strings.TrimSpace(scanner.Text())
 	_, err := file.WriteString("\n" + text) // Write the text that the user entered into the file separated by a new line
-			if err != nil {  //checks if there is an issue after adding the note
+	if err != nil {  //checks if there is an issue after adding the note
 		fmt.Println("Error adding new note:", err) //prints error message
 		return //basically stops the function
 	}
