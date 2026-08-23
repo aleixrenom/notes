@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-func NewAddNote(notes []string) (result []string) {
+func AddNote(notes []string) (result []string) {
 	scanner := bufio.NewScanner(os.Stdin) 
 	fmt.Println ("Enter the note text:")  //asking for input from user
 
