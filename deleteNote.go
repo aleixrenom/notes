@@ -50,7 +50,7 @@ func DeleteNote(notes []string) (result []string) {
 			// exit if they ask
 			if toRemove == 0 { return notes }
 
-			// break out of the loop if everything passes so the deletin can happen
+			// break out of the loop if everything passes so the deletion can happen
 			break
 		}
 	}
