@@ -49,7 +49,9 @@ Select operation:
 3. Delete a note.
 4. Exit.
 1
+```
 
+```
 Notes:
 001 - note one
 002 - note two
