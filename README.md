@@ -50,12 +50,11 @@ Select operation:
 4. Exit.
 1
 ```
-
+*After each command the console is cleared, shown here as a separate code block.*
 ```
 Notes:
 001 - note one
 002 - note two
-
 
 Select operation:
 1. Show notes.
@@ -67,13 +66,18 @@ Select operation:
 Enter the note text:
 note three
 
+```
+
+```
 Select operation:
 1. Show notes.
 2. Add a note.
 3. Delete a note.
 4. Exit.
 1
+```
 
+```
 Notes:
 001 - note one
 002 - note two
@@ -88,14 +92,18 @@ Select operation:
 
 Enter the number of note to remove or 0 to cancel:
 3
+```
 
+```
 Select operation:
 1. Show notes.
 2. Add a note.
 3. Delete a note.
 4. Exit.
 1
+```
 
+```
 Notes:
 001 - note one
 002 - note two
