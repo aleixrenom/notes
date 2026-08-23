@@ -42,7 +42,7 @@ func main() {
 			choice = GetInput()
 		case "2":
 			fmt.Println("")
-			notes = addNote(notes)
+			notes = AddNote(notes)
 			save(file, notes)
 			choice = GetInput()
 		case "3":
