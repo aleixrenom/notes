@@ -48,7 +48,6 @@ Select operation:
 2. Add a note.
 3. Delete a note.
 4. Exit.
-
 1
 
 Notes:
