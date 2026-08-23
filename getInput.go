@@ -10,6 +10,8 @@ import (
 func GetInput() string { //declarring the function named getInput and takes no parameters and return string when done 
 	scanner := bufio.NewScanner(os.Stdin) // create the scannner outside the function.
 for { //starting the loop but here we don't put condition
+	fmt.Println ("")
+	fmt.Println ("Select operation:")	
 	fmt.Println ("1. Show notes.") // the next 4 lines print new lines
 	fmt.Println ("2. Add a note.")
 	fmt.Println ("3. Delete a note.")
