@@ -7,6 +7,10 @@ import (
 )
 
 func main() {
+	// You can declare ANSI codes as a constant if you use them often.
+	// This one clears the console viewport (\033[2J) and moves the cursor to the top left of it (\033[H)
+	const ClearScreen = "\033[2J\033[H"
+
 	// --------------------------------------
 	// INITIALISATION
 	// --------------------------------------
@@ -26,7 +30,7 @@ func main() {
 	}
 	defer file.Close() // Close the file when the program ends
 
-	fmt.Print("\033[H\033[2J")
+	fmt.Print(ClearScreen)
 	fmt.Println("Welcome to the notes tool!")
 
 	// --------------------------------------
@@ -44,20 +48,20 @@ func main() {
 	for choice != "4" {
 		switch choice {
 		case "1":
-			fmt.Print("\033[H\033[2J") // clear the console
+			fmt.Print(ClearScreen) // clear the console
 			ShowNotes(notes) // execute the chosen fuunction
 			choice = GetInput() // show the menu again (changing the variable to the new input)
 		case "2":
 			fmt.Println("") // a bit of space for aesthetics
 			notes = AddNote(notes)
 			save(file, notes)
-			fmt.Print("\033[H\033[2J")
+			fmt.Print(ClearScreen)
 			choice = GetInput()
 		case "3":
 			fmt.Println("")
 			notes = DeleteNote(notes)
 			save(file, notes)
-			fmt.Print("\033[H\033[2J")
+			fmt.Print(ClearScreen)
 			choice = GetInput()
 		default: // this will never execute, but better safe than sorry
 			fmt.Println("There has been a problem with the input, try again.")
@@ -65,7 +69,7 @@ func main() {
 		}
 	}
 
-	fmt.Print("\033[H\033[2J") // clear the console at the very end to give a feeling of finality
+	fmt.Print(ClearScreen) // clear the console at the very end to give a feeling of finality
 }
 
 // When called, the save function deletes everything in the current file and replaces it with the updated version of the notes slice

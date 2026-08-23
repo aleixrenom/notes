@@ -13,9 +13,9 @@ func GetInput() string {
 	for { // Starting the loop but here we don't put condition
 		fmt.Println ("")
 		fmt.Println ("Select operation:")
-		fmt.Println ("\033[33m1.\033[0m Show notes.") // The strange codes (like \033[33m) are color codes
-		fmt.Println ("\033[32m2.\033[0m Add a note.") // and the \033[0m is for resetting the color
-		fmt.Println ("\033[36m3.\033[0m Delete a note.")
+		fmt.Println ("\033[33m1.\033[0m Show notes.")	// The strange codes (like \033[33m) are color codes,
+		fmt.Println ("\033[32m2.\033[0m Add a note.")	// the \033[0m is for resetting any formatting
+		fmt.Println ("\033[36m3.\033[0m Delete a note.")// these codes are called ANSI escape codes
 		fmt.Println ("\033[31m4.\033[0m Exit.")
 		if !scanner.Scan(){ //In Go, if !scanner.Scan() checks if the bufio.Scanner failed to advance. It runs the block when there are no more tokens to read or when a scan error happen* 
 			continue //the function in Go that doesnt break the loop but goes to the next loop instead
