@@ -31,8 +31,8 @@ func main() {
 			ShowNotes(notes)
 			choice = GetInput()
 		case "2":
-			fmt.Println("Add notes")
-			// AddNote(file)
+			// fmt.Println("Add notes")
+			AddNote(file)
 			choice = GetInput()
 		case "3":
 			fmt.Println("Delete notes")
