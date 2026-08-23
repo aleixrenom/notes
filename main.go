@@ -13,10 +13,12 @@ func main() {
 	args := os.Args // args[0] is path to executable, args[1] is the first argument given (collection)
 	
 	if len(args) != 2 || args[1] == "help" {
+		fmt.Println("Args:", args)
 		fmt.Println("Usage: go run . [collection] (change this after executable is built) ")
 		return
 	}
 
+	// OpenFile( path, flags, weird number )
 	file, err := os.OpenFile("notes/" + args[1] + ".txt", os.O_RDWR | os.O_APPEND | os.O_CREATE, 0644)
 	if err != nil {
 		fmt.Println("Error opening the file:", err)
@@ -38,7 +40,6 @@ func main() {
 		case "1":
 			fmt.Println("")
 			ShowNotes(notes)
-			save(file, notes)
 			choice = GetInput()
 		case "2":
 			fmt.Println("")

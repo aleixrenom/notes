@@ -27,38 +27,8 @@ func DeleteNote(notes []string) (result []string) {
 			toRemove = toInt
 			break
 		}
-
-		// err := file.Truncate(0) // Remove contents of the file
-		// if err != nil {
-		// 	fmt.Println("Error on the note deletion process:", err)
-		// 	return
-		// }
-
-		// _, wErr := file.WriteString(newFileContents(notes, toRemove))
-		// if wErr != nil {
-		// 	fmt.Println("Error deleting the note:", wErr)
-		// 	return
-		// }
 	}
-
+	
 	result = append(notes[:toRemove-1], notes[toRemove:]...)
 	return
 }
-
-// Helper function to turn the whole string of notes into a string with the deleted note omitted
-// func newFileContents(notes []string, noteToRemove int) (result string) {
-// 	// noteToRemove is the actual note number, so we have to turn it onto an index
-// 	removeIndex := noteToRemove - 1
-// 	fmt.Println("Number to remove:", noteToRemove)
-// 	fmt.Println("Index to remove:", removeIndex)
-// 	for i, note := range notes {
-// 		if i != removeIndex {
-// 			result += note
-// 		}
-// 		if i != len(notes)-1 || i != removeIndex - 1 { // only add neline if it's not the last one
-// 			result += "\n"
-// 		}
-// 	}
-// 	fmt.Println("New file contents:", result)
-// 	return
-// }
