@@ -74,6 +74,11 @@ func main() {
 
 // When called, the save function deletes everything in the current file and replaces it with the updated version of the notes slice
 func save(file *os.File, notes []string) {
+	/*
+	If the collection file is deleted while the program is running, the program will continue and use only the notes 
+	slice. To avoid that, we could create the file here again if it's not found, then fill it with the notes.
+	*/
+
 	// Remove contents of the file
 	tErr := file.Truncate(0) 
 	if tErr != nil {
